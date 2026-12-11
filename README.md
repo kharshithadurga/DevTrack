@@ -147,9 +147,13 @@ The current verified test result is **42 passing tests across 3 test suites**.
 - Request payload size is limited.
 - Input validation is implemented in project and task controllers.
 
-## Screenshots
+## Application Screenshots
 
-Add application screenshots here to demonstrate the dashboard, project management, task creation and filtering.
+### Dashboard
+![DevTrack Dashboard](screenshots/dashboard.png)
+
+### Projects
+![DevTrack Projects](screenshots/projects.png)
 
 ## Repository
 
