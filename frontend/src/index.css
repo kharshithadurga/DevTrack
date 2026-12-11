@@ -1,0 +1,129 @@
+
+/* PROJECT CREATION MODAL */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+    box-sizing: border-box;
+}
+
+.project-modal {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    margin: 0 0 8px;
+    color: #172033;
+    font-size: 22px;
+}
+
+.modal-header p {
+    margin: 0;
+    color: #7b879b;
+    font-size: 14px;
+}
+
+.modal-close {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-modal label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.project-modal input,
+.project-modal textarea,
+.project-modal select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #172033;
+    background: #ffffff;
+    outline: none;
+}
+
+.project-modal input:focus,
+.project-modal textarea:focus,
+.project-modal select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.project-modal textarea {
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cancel-button {
+    padding: 11px 18px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-error {
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .project-modal {
+        padding: 20px;
+    }
+}
