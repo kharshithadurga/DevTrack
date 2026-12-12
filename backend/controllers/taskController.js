@@ -262,6 +262,7 @@ async function updateTask(req, res) {
         const allowedFields = [
             "title",
             "description",
+            "project",
             "priority",
             "status",
             "dueDate"
@@ -280,6 +281,27 @@ async function updateTask(req, res) {
                 success: false,
                 message: "At least one valid field is required"
             });
+        }
+
+        if (updates.project !== undefined) {
+            if (
+                typeof updates.project !== "string" ||
+                !mongoose.isValidObjectId(updates.project)
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "A valid project ID is required"
+                });
+            }
+
+            const existingProject = await Project.findById(updates.project);
+
+            if (!existingProject) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Project not found"
+                });
+            }
         }
 
         const errors = validateTaskInput(updates, true);

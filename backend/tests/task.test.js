@@ -125,7 +125,7 @@ describe("Task API Tests", function () {
         expect(response.body.data.title).toBe("Test Task");
     });
 
-    test("PUT /api/tasks/:id - should update a task", async function () {
+    test("PUT /api/tasks/:id - should update task fields without changing its project", async function () {
         const task = await createTestTask();
 
         const response = await request(app)
@@ -140,6 +140,55 @@ describe("Task API Tests", function () {
         expect(response.body.success).toBe(true);
         expect(response.body.data.title).toBe("Updated Task");
         expect(response.body.data.status).toBe("In Progress");
+        expect(response.body.data.project._id).toBe(project._id.toString());
+
+        const updatedTask = await Task.findById(task._id);
+        expect(updatedTask.project.toString()).toBe(project._id.toString());
+    });
+
+    test("PUT /api/tasks/:id - should reassign a task to another project", async function () {
+        const task = await createTestTask();
+        const newProject = await createTestProject();
+
+        const response = await request(app)
+            .put("/api/tasks/" + task._id.toString())
+            .send({
+                project: newProject._id.toString()
+            });
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.success).toBe(true);
+        expect(response.body.data.project._id).toBe(newProject._id.toString());
+
+        const updatedTask = await Task.findById(task._id);
+        expect(updatedTask.project.toString()).toBe(newProject._id.toString());
+    });
+
+    test("PUT /api/tasks/:id - should reject an invalid project ID", async function () {
+        const task = await createTestTask();
+
+        const response = await request(app)
+            .put("/api/tasks/" + task._id.toString())
+            .send({
+                project: "invalid-project-id"
+            });
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.success).toBe(false);
+    });
+
+    test("PUT /api/tasks/:id - should reject a nonexistent project", async function () {
+        const task = await createTestTask();
+        const nonexistentProjectId = new mongoose.Types.ObjectId();
+
+        const response = await request(app)
+            .put("/api/tasks/" + task._id.toString())
+            .send({
+                project: nonexistentProjectId.toString()
+            });
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body.success).toBe(false);
     });
 
     test("PUT /api/tasks/:id - should reject invalid task data", async function () {
